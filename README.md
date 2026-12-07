@@ -15,7 +15,7 @@ O protocolo testado na máquina que estava rodando o Metasploitable foi o FTP, p
 Primeiramente foram feitos dois passos extras antes de iniciar a simulação de ataque propriamente dito que foi colocar ambas as máquinas (a com o kali linux e a com metasploitable) na mesma rede, e depois conseguir descobrir qual o IP da máquina que estava rodando o metasploitable, uma vez que conseguimos o IP da máquina foi-se iniciado os procedimentos para a simulação.
 
 1º Passo: Utilizando o Kali, pingar a máquina alvo para confirmar que elas estão na mesma rede. 
-![Script do ping para verificar conexão com a máquina alvo](desafio1-bruteforce-DIO/images/ping.png)
+![Script do ping para verificar conexão com a máquina alvo](images/ping.png)
 
 2º Passo: fazer a enumeração da máquina alvo para ver quais portas estão abertas por meio do scan do NMap.
 
