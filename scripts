@@ -1,0 +1,50 @@
+ping -c 3 192.168.56.101  
+- ping: verifica se um dispositivo está acessível na rede.
+- -c 3: envia 3 pacotes de teste.
+- 192.168.56.101: endereço IP do dispositivo de destino.
+Objetivo: verificar se a máquina está ativa e respondendo na rede.
+
+nmap -sV -p 21,22,80,445,139 192.168.56.101
+- nmap: ferramenta de análise e descoberta de redes.
+- -sV: identifica as versões dos serviços encontrados.
+- -p: define quais portas serão verificadas.
+- 21: FTP (transferência de arquivos).
+- 22: SSH (acesso remoto seguro).
+- 80: HTTP (serviço web).
+- 445: SMB (compartilhamento de arquivos).
+- 139: NetBIOS (comunicação em rede).
+Objetivo: identificar quais portas estão abertas e quais serviços estão sendo executados na máquina.
+
+ftp 192.168.56.101
+- ftp: inicia um cliente de transferência de arquivos.
+- 192.168.56.101: endereço IP do servidor FTP.
+Objetivo: tentar estabelecer uma conexão com o serviço FTP da máquina, permitindo testar autenticação e acesso a arquivos conforme as permissões disponíveis.
+
+echo -e "123456\npassword\nqwerty\nmsfadmin" > users.txt 
+- echo -e: exibe um texto interpretando caracteres especiais.
+- \n: representa uma quebra de linha.
+- >: direciona o conteúdo para um arquivo.
+- users.txt: arquivo que armazenará os valores.
+Objetivo: criar um arquivo contendo quatro possíveis nomes de usuários ou credenciais para utilização em testes de autenticação.
+
+echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt  
+Funciona da mesma maneira que o comando anterior.
+
+Objetivo: criar um arquivo chamado pass.txt contendo quatro possíveis senhas para utilização em testes de autenticação.
+
+medusa -h 192.168.56.101 -U user.txt -P pass.txt -M http -m PAGE:'/dvwa/login.php' -m FORM: 'username=^USER^&password=^PASS^&Login=Login' -m 'FAIL=Login failed' -t 6 
+
+-medusa:	Executa a ferramenta de testes de autenticação.
+-h:	Define o endereço IP do alvo.
+-U: user.txt	Indica o arquivo com a lista de usuários.
+-P: pass.txt	Indica o arquivo com a lista de senhas.
+-M: http	Define o módulo HTTP.
+-m: PAGE	Especifica a página de autenticação.
+-m: FORM	Define os campos enviados pelo formulário.
+^USER^:	Marcador substituído pelo usuário testado.
+^PASS^:	Marcador substituído pela senha testada.
+-m: FAIL	Define a mensagem que indica falha na autenticação.
+-t 6:	Define até 6 tarefas simultâneas.
+
+Objetivo: automatizar testes de combinações de usuários e senhas na página de login do DVWA, identificando possíveis credenciais válidas.
+
